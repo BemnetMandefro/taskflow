@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Task, TaskPriority, TaskStatus } from "@/types";
+import { useData } from "@/hooks/useData";
 
 export type NewTask = Omit<Task, "id" | "createdAt">;
 
@@ -17,6 +18,7 @@ export default function TaskForm({
   onSubmit: (task: NewTask) => void;
   onClose: () => void;
 }) {
+  const { projects } = useData();
   const isEditing = Boolean(task);
 
   const [title, setTitle] = useState(task?.title ?? "");
@@ -25,6 +27,7 @@ export default function TaskForm({
   const [priority, setPriority] = useState<TaskPriority>(
     task?.priority ?? "medium"
   );
+  const [projectId, setProjectId] = useState(task?.projectId ?? "");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,7 +38,7 @@ export default function TaskForm({
       description: description.trim(),
       status,
       priority,
-      projectId: task?.projectId ?? null,
+      projectId: projectId || null,
     });
   }
 
@@ -66,6 +69,20 @@ export default function TaskForm({
           rows={3}
           className={inputStyles}
         />
+
+        <label className="mb-1 block text-sm text-zinc-400">Project</label>
+        <select
+          value={projectId}
+          onChange={(e) => setProjectId(e.target.value)}
+          className={inputStyles}
+        >
+          <option value="">No project</option>
+          {projects.map((project) => (
+            <option key={project.id} value={project.id}>
+              {project.name}
+            </option>
+          ))}
+        </select>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
