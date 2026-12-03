@@ -6,7 +6,7 @@ import { Task, TaskPriority, TaskStatus } from "@/types";
 export type NewTask = Omit<Task, "id" | "createdAt">;
 
 const inputStyles =
-  "mb-4 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm outline-none focus:border-zinc-500";
+  "mb-4 w-full rounded-lg border border-line bg-app px-3 py-2 text-sm outline-none focus:border-brand [color-scheme:dark]";
 
 export default function TaskForm({
   task,
@@ -43,7 +43,7 @@ export default function TaskForm({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900 p-6"
+        className="w-full max-w-md rounded-xl border border-line bg-panel p-6"
       >
         <h2 className="mb-4 text-lg font-semibold">
           {isEditing ? "Edit Task" : "New Task"}
@@ -105,7 +105,7 @@ export default function TaskForm({
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-200"
+            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:bg-brand/90"
           >
             {isEditing ? "Save changes" : "Create task"}
           </button>
